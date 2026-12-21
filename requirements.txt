@@ -12,3 +12,10 @@ matplotlib
 seaborn
 ipykernel
 jupyter
+
+# Modelado, experiment tracking y serialización (Fase 3)
+scikit-learn
+xgboost
+lightgbm
+mlflow
+joblib
