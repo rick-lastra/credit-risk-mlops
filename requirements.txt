@@ -1,0 +1,14 @@
+# Datos y base de datos
+pandas
+numpy
+sqlalchemy
+psycopg[binary]
+python-dotenv
+pyyaml
+pyarrow
+
+# Visualización y notebooks
+matplotlib
+seaborn
+ipykernel
+jupyter
