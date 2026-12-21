@@ -1,0 +1,19 @@
+# Entorno virtual y variables de entorno
+.venv/
+.env
+
+# Datos locales (no versionar)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Tracking de experimentos y artefactos de modelos
+mlruns/
+*.joblib
+*.pkl
+
+# Cachés de Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
