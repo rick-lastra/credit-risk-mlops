@@ -1,0 +1,11 @@
+# Dependencias mínimas de runtime para la API de inferencia (Fase 5)
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+pyyaml
+pandas
+numpy
+scikit-learn
+lightgbm
+joblib

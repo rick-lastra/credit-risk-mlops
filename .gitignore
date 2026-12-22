@@ -10,6 +10,9 @@ data/processed/*
 
 # Tracking de experimentos y artefactos de modelos
 mlruns/
+mlartifacts/
+mlflow.db
+artifacts/
 *.joblib
 *.pkl
 

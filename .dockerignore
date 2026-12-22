@@ -1,0 +1,25 @@
+# Entornos virtuales y Git
+.venv/
+.git/
+.gitignore
+
+# Datos y notebooks
+data/
+notebooks/
+
+# Tracking local y artefactos montados en runtime (:ro)
+mlruns/
+mlartifacts/
+mlflow.db
+artifacts/
+models/
+
+# Pruebas, cachés y configuración local
+tests/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.vscode/
+.env
+.env.*

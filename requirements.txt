@@ -25,3 +25,8 @@ fastapi
 uvicorn[standard]
 pydantic
 httpx
+
+# Testing y calidad de código (Fase 5)
+pytest
+pytest-cov
+ruff
