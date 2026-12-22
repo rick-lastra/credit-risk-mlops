@@ -19,3 +19,9 @@ xgboost
 lightgbm
 mlflow
 joblib
+
+# API REST (Fase 4)
+fastapi
+uvicorn[standard]
+pydantic
+httpx
