@@ -1,4 +1,16 @@
-# Home Credit Default Risk — End-to-End MLOps
+# `Home Credit Default Risk — End-to-End MLOps`
+
+> Pipeline reproducible de **scoring de riesgo crediticio** de extremo a extremo: ingesta en PostgreSQL, feature engineering en SQL y Scikit-learn, experimentación con MLflow, inferencia REST en FastAPI y orquestación completa en Docker Compose.
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?style=flat-square&logo=fastapi&logoColor=white)
+![LightGBM](https://img.shields.io/badge/LightGBM-Champion_Model-9ACD32?style=flat-square)
+![MLflow](https://img.shields.io/badge/MLflow-3.19-0194E2?style=flat-square&logo=mlflow&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/pytest-14_passed-2EA44F?style=flat-square&logo=pytest&logoColor=white)
+
+
 
 ## 1. Resumen Ejecutivo
 
@@ -24,23 +36,22 @@ En crédito al consumo las clases están fuertemente desbalanceadas (~**8.07%** 
 
 ## 3. Arquitectura
 
-```text
-Kaggle CSVs (application_train, bureau, previous_application, installments_payments)
-        │
-        ▼  scripts/init_db.py (muestra estratificada 50K + COPY)
-  PostgreSQL 16 (docker)
-        │
-        ▼  sql/extract_features.sql (CTEs + Window Functions → 64 features)
-  features_base.parquet / SQL Engine
-        │
-        ▼  src/features/preprocessing.py (DomainFeatureTransformer + ColumnTransformer)
-  Scikit-learn Pipeline (fit solo en train → cero data leakage)
-        │
-        ▼  src/models/train.py & evaluate.py (5-fold StratifiedKFold + MLflow)
-  MLflow Tracking Server (:5000) + artifacts/ (best_model.joblib, model_metadata.json)
-        │
-        ▼  src/api/main.py (FastAPI + Pydantic v2 + logging JSON)
-  Docker Compose (:8000) — PostgreSQL + MLflow + FastAPI (volumen ./artifacts:ro)
+```mermaid
+flowchart TD
+    A["Kaggle CSVs<br/>(application_train, bureau, previous_application, installments_payments)"]
+    B["PostgreSQL 16 (Docker)"]
+    C["features_base.parquet / SQL Engine"]
+    D["Scikit-learn Pipeline<br/>(fit solo en train · cero data leakage)"]
+    E["MLflow Tracking Server (:5000)"]
+    F["artifacts/<br/>(best_model.joblib, model_metadata.json)"]
+    G["FastAPI REST API (:8000)<br/>(Docker Compose · volumen ./artifacts:ro)"]
+
+    A -->|"scripts/init_db.py<br/>(muestra estratificada 50K + COPY)"| B
+    B -->|"sql/extract_features.sql<br/>(CTEs + Window Functions → 64 features)"| C
+    C -->|"src/features/preprocessing.py<br/>(DomainFeatureTransformer + ColumnTransformer)"| D
+    D -->|"src/models/train.py & evaluate.py<br/>(5-fold StratifiedKFold)"| E
+    E --> F
+    F -->|"src/api/main.py<br/>(Pydantic v2 + logging JSON)"| G
 ```
 
 ### Decisiones clave de ingeniería
@@ -72,6 +83,7 @@ Home-Credit-Default-Risk/
 ├── configs/
 │   └── config.yaml                # Configuración central de CV, métricas e hiperparámetros
 ├── docs/
+│   ├── MODEL_CARD.md              # Model Card ejecutiva (alcance, métricas y riesgos)
 │   └── capturas/                  # Evidencias visuales de MLflow, Docker, pytest y API
 ├── notebooks/
 │   └── 01_eda_and_hypotheses.ipynb
@@ -242,6 +254,8 @@ Evaluación con `StratifiedKFold(n_splits=5)` y conjunto de **Test** reservado d
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `0.50` (default) | 6,544 | 2,649 | 279 | 528 | 0.1662 | 0.6543 | 0.2651 |
 | `0.66` (óptimo) | 8,183 | 1,010 | 491 | 316 | 0.2383 | 0.3916 | 0.2963 |
+
+Para el detalle de uso previsto, limitaciones, sesgos y estrategia de monitoreo consulta la [Model Card ejecutiva](docs/MODEL_CARD.md).
 
 ---
 
